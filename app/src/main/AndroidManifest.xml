@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.quizplatform">
+
+    <!-- Permissions: Added INTERNET for Firebase/network communication -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Permissions: Added CAMERA for the CameraX dependency you included in Gradle -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Feature declarations for required hardware -->
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+
+    <application
+        android:name=".QuizApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Quizplatform">
+
+        <!-- Login Activity (Set as LAUNCHER) -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Register Activity -->
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
+
+        <!-- Student Activities -->
+        <activity
+            android:name=".StudentDashboardActivity"
+            android:exported="false" />
+
+        <!-- Take Quiz Activity (Set to portrait and singleTask) -->
+        <activity
+            android:name=".TakeQuizActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTask" />
+
+        <!-- Professor Activities -->
+        <activity
+            android:name=".ProfessorDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CreateQuizActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ViewResultsActivity"
+            android:exported="false" />
+
+        <!-- Note: .MainActivity entry has been removed as requested. -->
+
+    </application>
+
+</manifest>
